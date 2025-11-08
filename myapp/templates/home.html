@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Movie App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #f9f9f9;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        li {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            padding: 10px 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+        }
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .genres, .actors {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Welcome to My App!</h1>
+
+<h2>Movies:</h2>
+<ul>
+{% for movie in movies %}
+    <li>
+        <strong>{{ movie.title }}</strong> ({{ movie.release_year }})<br>
+        <span class="genres">Genres:</span> 
+        {% for g in movie.genres.all %}{{ g.name }} {% if not forloop.last %}, {% endif %}{% endfor %}<br>
+        <span class="actors">Actors:</span> 
+        {% for a in movie.actors.all %}{{ a.name }} {% if not forloop.last %}, {% endif %}{% endfor %}
+    </li>
+{% endfor %}
+</ul>
+
+<p>Access the <a href="/admin/">Admin site</a></p>
+
+</body>
+</html>
